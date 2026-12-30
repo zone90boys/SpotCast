@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpotCast TV Receiver</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0a0a0c;
+            color: #ffffff;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000000;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center relative">
+    <video id="remoteVideo" autoplay playsinline muted class="hidden"></video>
+
+    <div id="waitingScreen" class="flex flex-col items-center text-center max-w-lg px-6">
+        <h1 class="text-3xl font-bold mb-3">SpotCast TV Ready</h1>
+        <p class="text-gray-400 mb-6">
+            Keep your <strong class="text-white">GEEPASS TV</strong> connected to your phone's Mobile Hotspot.
+        </p>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-4 w-full mb-4">
+            <p class="text-sm text-emerald-400 font-semibold" id="statusText">Listening on Hotspot Network</p>
+        </div>
+        <button id="connectBtn" class="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold">
+            Connect to Phone
+        </button>
+    </div>
+
+    <button id="unmuteBtn" class="hidden absolute bottom-8 px-6 py-3 rounded-full bg-blue-600 text-white font-semibold">
+        Tap to Enable TV Speaker Audio
+    </button>
+
+    <script>
+        const remoteVideo = document.getElementById('remoteVideo');
+        const waitingScreen = document.getElementById('waitingScreen');
+        const statusText = document.getElementById('statusText');
+        const connectBtn = document.getElementById('connectBtn');
+        const unmuteBtn = document.getElementById('unmuteBtn');
+
+        unmuteBtn.addEventListener('click', () => {
+            remoteVideo.muted = false;
+            remoteVideo.play().catch(() => {});
+            unmuteBtn.classList.add('hidden');
+        });
+
+        connectBtn.addEventListener('click', () => {
+            statusText.textContent = 'Waiting for stream from SpotCast app...';
+        });
+    </script>
+</body>
+</html>
